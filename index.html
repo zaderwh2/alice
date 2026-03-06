@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Алисы 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#fff5f8;--bg2:#ffeef4;--pink:#f4a7c0;--rose:#e06090;--deep:#7a2048;
+  --blush:#fcd6e5;--petal:#fae8f0;--gold:#d4956a;--text:#4a1830;--muted:#b07090;
+  --mint:#a8c9b8;--card:rgba(255,255,255,0.72);
+}
+body{background:var(--bg);font-family:'Cormorant Garamond',serif;color:var(--text);min-height:100vh;overflow-x:hidden;cursor:none}
+#cur{position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);font-size:20px;filter:drop-shadow(0 0 6px rgba(224,96,144,.5))}
+.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 5% 0%,rgba(244,167,192,.28) 0%,transparent 55%),radial-gradient(ellipse 60% 50% at 95% 100%,rgba(212,149,106,.20) 0%,transparent 55%),radial-gradient(ellipse 50% 70% at 50% 40%,rgba(252,214,229,.22) 0%,transparent 60%),linear-gradient(170deg,#fff5f8 0%,#ffeef4 100%)}
+.bg-layer::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle 1px at center,rgba(224,96,144,.07) 0%,transparent 100%);background-size:22px 22px}
+.petal{position:fixed;pointer-events:none;z-index:1;opacity:0;font-size:var(--s,1.2rem);animation:petalDrift var(--dur,14s) ease-in-out var(--del,0s) infinite}
+@keyframes petalDrift{0%{opacity:0;transform:translate(0,0) rotate(var(--r0,-10deg)) scale(.7)}15%{opacity:.22}50%{opacity:.12;transform:translate(var(--dx),var(--dy)) rotate(var(--r1,10deg)) scale(1)}85%{opacity:.18}100%{opacity:0;transform:translate(0,0) rotate(var(--r0,-10deg)) scale(.7)}}
+.spark{position:fixed;pointer-events:none;z-index:8000;font-size:13px;transform:translate(-50%,-50%);animation:sparkOut .85s ease-out forwards}
+@keyframes sparkOut{to{opacity:0;transform:translate(-50%,-280%) scale(.15)}}
+.page{position:relative;z-index:10;max-width:700px;margin:0 auto;padding:56px 22px 110px}
+.sec{display:flex;align-items:center;gap:14px;margin:0 0 24px;animation:fadeUp .7s ease var(--sd,0s) both;opacity:0}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--pink),transparent)}
+.sec-text{font-family:'Playfair Display',serif;font-size:.9rem;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);white-space:nowrap}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes bobble{0%,100%{transform:translateY(0) rotate(var(--rb,-3deg))}50%{transform:translateY(-9px) rotate(var(--rb2,3deg))}}
+@keyframes spin360{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(224,96,144,.25)}50%{box-shadow:0 0 0 12px rgba(224,96,144,0)}}
+.hero{text-align:center;margin-bottom:52px;animation:fadeUp 1s cubic-bezier(.22,1,.36,1) both}
+.hero-cat{font-size:5.8rem;display:block;margin-bottom:8px;cursor:pointer;animation:bobble 3s ease-in-out infinite;filter:drop-shadow(0 10px 28px rgba(224,96,144,.30));transition:transform .2s}
+.hero-cat:hover{transform:scale(1.13) rotate(-7deg)}
+.hero-title{font-family:'Dancing Script',cursive;font-weight:700;font-size:3.8rem;line-height:1.1;background:linear-gradient(135deg,var(--rose),var(--deep),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 2px 16px rgba(224,96,144,.22))}
+.hero-sub{font-style:italic;font-size:1.12rem;color:var(--muted);margin-top:10px;letter-spacing:.04em}
+.hero-smile{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.6);border:1px solid rgba(224,96,144,.22);border-radius:50px;padding:7px 20px;margin-top:14px;font-size:.95rem;font-style:italic;color:var(--muted);backdrop-filter:blur(8px)}
+.hero-smile strong{color:var(--rose);font-style:normal;font-size:1.15rem}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:44px}
+@media(max-width:500px){.cards-grid{grid-template-columns:1fr}}
+.mot-card{background:var(--card);backdrop-filter:blur(14px);border:1px solid rgba(244,167,192,.28);border-radius:26px;padding:28px 22px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;animation:fadeUp .8s cubic-bezier(.22,1,.36,1) var(--cd,0s) both;opacity:0;cursor:default}
+.mot-card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 18px 50px rgba(224,96,144,.16)}
+.mot-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 0% 0%,rgba(252,214,229,.45),transparent 65%);pointer-events:none}
+.mot-card .top-bar{position:absolute;top:0;left:18%;right:18%;height:2px;background:linear-gradient(90deg,transparent,var(--rose),transparent);border-radius:2px;opacity:.5}
+.mot-card .ci{font-size:2.2rem;margin-bottom:10px;display:block}
+.mot-card .cq{font-style:italic;font-size:1.06rem;line-height:1.78;color:var(--text);font-weight:300}
+.mot-card .ca{font-size:.9rem;color:var(--muted);margin-top:10px;font-style:italic}
+.big-quote{background:linear-gradient(135deg,rgba(252,214,229,.35),rgba(212,149,106,.12));border:1px solid rgba(212,149,106,.25);border-radius:28px;padding:44px 40px;text-align:center;position:relative;overflow:hidden;margin-bottom:44px;animation:fadeUp .8s ease .6s both;opacity:0}
+.big-quote::before{content:'❝';position:absolute;top:-12px;left:22px;font-size:7rem;color:var(--blush);opacity:.5;font-family:Georgia,serif;line-height:1;pointer-events:none}
+.bq-spin{position:absolute;inset:0;font-size:5.5rem;opacity:.04;display:flex;align-items:center;justify-content:center;animation:spin360 30s linear infinite;pointer-events:none;user-select:none}
+.bq-text{font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;line-height:1.75;color:var(--text);position:relative;z-index:1}
+.bq-text span{color:var(--rose)}
+.bq-author{margin-top:14px;font-size:.95rem;font-style:italic;color:var(--muted);position:relative;z-index:1}
+.ticker-wrap{background:linear-gradient(135deg,var(--deep),#a0304a);border-radius:18px;padding:14px 0;overflow:hidden;margin-bottom:44px;position:relative;animation:fadeUp .8s ease .75s both;opacity:0;box-shadow:0 8px 32px rgba(122,32,72,.18)}
+.ticker-wrap::before,.ticker-wrap::after{content:'';position:absolute;top:0;bottom:0;width:48px;z-index:2;pointer-events:none}
+.ticker-wrap::before{left:0;background:linear-gradient(90deg,var(--deep),transparent)}
+.ticker-wrap::after{right:0;background:linear-gradient(-90deg,var(--deep),transparent)}
+.ticker-track{display:flex;width:max-content;animation:tickScroll 30s linear infinite}
+@keyframes tickScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick-item{font-family:'Dancing Script',cursive;font-size:1.25rem;color:var(--blush);white-space:nowrap;padding:0 28px;display:flex;align-items:center;gap:10px}
+.tick-dot{color:var(--pink);font-size:.7rem}
+/* COMPLIMENT */
+.comp-section{margin-bottom:44px;animation:fadeUp .8s ease .85s both;opacity:0}
+.comp-card{background:var(--card);backdrop-filter:blur(14px);border:1px solid rgba(244,167,192,.28);border-radius:28px;padding:36px 32px;text-align:center;position:relative;overflow:hidden}
+.comp-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(252,214,229,.4),transparent 60%);pointer-events:none}
+.comp-cat-anim{font-size:3.5rem;display:block;margin-bottom:4px;animation:bobble 2.5s ease-in-out infinite;filter:drop-shadow(0 6px 16px rgba(224,96,144,.2))}
+.comp-label{font-family:'Playfair Display',serif;font-size:1rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:22px}
+.comp-text-box{background:rgba(255,255,255,.5);border:1px solid rgba(224,96,144,.18);border-radius:20px;padding:22px 28px;margin-bottom:22px;min-height:80px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.comp-text{font-family:'Playfair Display',serif;font-style:italic;font-size:1.22rem;line-height:1.6;color:var(--deep);animation:fadeUp .4s ease both}
+.comp-btn{background:linear-gradient(135deg,var(--rose),var(--deep));color:white;border:none;border-radius:50px;padding:13px 36px;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;cursor:pointer;transition:all .28s;letter-spacing:.05em;box-shadow:0 6px 28px rgba(224,96,144,.32);position:relative;z-index:1;animation:pulse 2.5s ease-in-out infinite}
+.comp-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 36px rgba(224,96,144,.45)}
+/* MOOD */
+.mood-section{margin-bottom:44px;animation:fadeUp .8s ease .95s both;opacity:0}
+.mood-card{background:var(--card);backdrop-filter:blur(14px);border:1px solid rgba(244,167,192,.28);border-radius:28px;padding:36px 32px;position:relative;overflow:hidden}
+.mood-card::before{content:'';position:absolute;top:0;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,var(--pink),var(--rose),var(--pink),transparent);border-radius:2px}
+.mood-question{text-align:center;font-family:'Playfair Display',serif;font-style:italic;font-size:1.3rem;color:var(--text);margin-bottom:22px}
+.mood-emojis{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.mood-btn{background:rgba(255,255,255,.6);border:2px solid rgba(244,167,192,.22);border-radius:18px;padding:13px 10px 10px;cursor:pointer;transition:all .25s;font-size:1.9rem;min-width:70px;text-align:center}
+.mood-btn .ml{display:block;font-family:'Cormorant Garamond',serif;font-size:.72rem;font-style:italic;color:var(--muted);margin-top:5px}
+.mood-btn:hover{transform:translateY(-4px) scale(1.1);border-color:var(--rose);box-shadow:0 8px 24px rgba(224,96,144,.2)}
+.mood-btn.active{border-color:var(--rose);background:linear-gradient(135deg,rgba(252,214,229,.5),rgba(255,255,255,.8));transform:translateY(-4px) scale(1.1);box-shadow:0 8px 24px rgba(224,96,144,.22)}
+.mood-resp{display:none;border-radius:20px;padding:22px 26px;text-align:center;animation:fadeUp .45s ease both}
+.mood-resp.show{display:block}
+.mr-cat{font-size:2.8rem;display:block;margin-bottom:8px;animation:bobble 2s ease-in-out infinite}
+.mr-title{font-family:'Dancing Script',cursive;font-size:1.55rem;color:var(--deep);margin-bottom:6px}
+.mr-text{font-style:italic;font-size:1rem;color:var(--muted);line-height:1.7}
+/* DEEDS */
+.deeds-section{margin-bottom:44px;animation:fadeUp .8s ease 1s both;opacity:0}
+.deeds-card{background:var(--card);backdrop-filter:blur(14px);border:1px solid rgba(168,201,184,.35);border-radius:28px;padding:36px 32px;position:relative;overflow:hidden}
+.deeds-card::before{content:'';position:absolute;top:0;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,var(--mint),transparent);border-radius:2px}
+.deeds-intro{text-align:center;font-style:italic;font-size:1.05rem;color:var(--muted);margin-bottom:22px}
+.deeds-list{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.deed-row{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.55);border:1px solid rgba(168,201,184,.3);border-radius:16px;padding:14px 18px;cursor:pointer;transition:all .25s;user-select:none}
+.deed-row:hover{transform:translateX(4px);box-shadow:0 4px 18px rgba(168,201,184,.25);border-color:rgba(168,201,184,.6)}
+.deed-row.done{background:linear-gradient(135deg,rgba(168,201,184,.25),rgba(255,255,255,.6));border-color:rgba(120,180,150,.5)}
+.deed-row.done .deed-check{background:var(--mint);border-color:var(--mint);color:white}
+.deed-row.done .deed-text{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(160,112,144,.35)}
+.deed-check{width:26px;height:26px;border-radius:50%;border:2px solid rgba(168,201,184,.5);display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .25s;flex-shrink:0;background:rgba(255,255,255,.5)}
+.deed-text{font-size:1.05rem;color:var(--text)}
+.deed-emoji{font-size:1.4rem;flex-shrink:0}
+.deeds-prog-label{font-size:.9rem;font-style:italic;color:var(--muted);margin-bottom:8px;text-align:center}
+.deeds-prog-bar{height:6px;background:rgba(168,201,184,.2);border-radius:50px;overflow:hidden}
+.deeds-prog-fill{height:100%;width:0%;border-radius:50px;background:linear-gradient(90deg,var(--mint),#6bbf9a);transition:width .6s cubic-bezier(.22,1,.36,1);box-shadow:0 0 8px rgba(107,191,154,.4)}
+.deeds-done-msg{display:none;text-align:center;margin-top:14px;animation:fadeUp .5s ease both}
+.deeds-done-msg.show{display:block}
+.dd-cat{font-size:2.5rem}
+.dd-text{font-family:'Dancing Script',cursive;font-size:1.4rem;color:var(--rose);margin-top:6px}
+/* GAME */
+.game-section{margin-bottom:44px;animation:fadeUp .8s ease 1.05s both;opacity:0}
+.game-card{background:var(--card);backdrop-filter:blur(14px);border:1px solid rgba(244,167,192,.28);border-radius:28px;padding:28px 28px 24px;position:relative;overflow:hidden}
+.game-card::before{content:'';position:absolute;top:0;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,var(--pink),var(--rose),var(--pink),transparent);border-radius:2px}
+.game-toprow{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.game-score{background:rgba(252,214,229,.35);border:1px solid rgba(224,96,144,.2);border-radius:50px;padding:6px 18px;font-size:.95rem;font-style:italic;color:var(--text)}
+.game-score b{color:var(--rose)}
+.game-hint{font-style:italic;font-size:.9rem;color:var(--muted)}
+#gc{display:block;width:100%;height:250px;border-radius:20px;background:linear-gradient(160deg,#fff9fb,#fff0f6);border:1px solid rgba(244,167,192,.2);cursor:none;touch-action:none}
+.game-btns{display:flex;gap:10px;margin-top:14px;justify-content:center;flex-wrap:wrap}
+.gbtn{background:linear-gradient(135deg,var(--rose),var(--deep));color:white;border:none;border-radius:50px;padding:10px 28px;font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;cursor:pointer;transition:all .25s;box-shadow:0 4px 16px rgba(224,96,144,.28)}
+.gbtn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(224,96,144,.38)}
+.gbtn.sec{background:transparent;border:1.5px solid rgba(168,201,184,.5);color:var(--muted);box-shadow:none}
+.gbtn.sec:hover{border-color:var(--mint);color:var(--text);box-shadow:none}
+/* LETTER */
+.letter-section{margin-bottom:44px;animation:fadeUp .8s ease 1.1s both;opacity:0}
+.reveal-btn{width:100%;background:linear-gradient(135deg,rgba(252,214,229,.35),rgba(255,255,255,.65));border:1.5px dashed rgba(224,96,144,.35);border-radius:24px;padding:30px 24px;cursor:pointer;text-align:center;font-family:'Cormorant Garamond',serif;transition:all .3s;position:relative;overflow:hidden}
+.reveal-btn:hover{border-color:var(--rose);box-shadow:0 8px 32px rgba(224,96,144,.15);transform:scale(1.01)}
+.rb-icon{font-size:2.4rem;display:block;margin-bottom:8px;animation:bobble 2s ease-in-out infinite}
+.rb-text{font-size:1.05rem;font-style:italic;color:var(--muted)}
+.letter-box{display:none;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);border:1px solid rgba(212,149,106,.22);border-radius:24px;padding:38px 36px;position:relative;overflow:hidden;animation:fadeUp .6s ease both}
+.letter-box::before{content:'';position:absolute;top:0;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--rose),var(--gold),transparent)}
+.letter-box.open{display:block}
+.letter-text{font-size:1.18rem;line-height:2;font-weight:300;color:var(--text);text-align:center}
+.letter-text em{color:var(--rose);font-style:italic;font-weight:400}
+.letter-text strong{color:var(--gold);font-weight:600}
+.letter-sig{margin-top:26px;text-align:center;font-family:'Dancing Script',cursive;font-size:2rem;color:var(--rose);filter:drop-shadow(0 2px 8px rgba(224,96,144,.2))}
+.letter-paws{text-align:center;margin-top:8px;font-size:1.2rem;letter-spacing:6px;opacity:.45}
+/* CATS ROW */
+.cats-row{display:flex;justify-content:center;gap:8px;margin-top:44px;animation:fadeUp .8s ease 1.15s both;opacity:0}
+.c-cat{font-size:2.2rem;cursor:pointer;display:inline-block;animation:bobble 2.5s ease-in-out infinite;animation-delay:calc(var(--i)*.18s);filter:drop-shadow(0 4px 10px rgba(224,96,144,.18));transition:transform .18s;--rb:calc(var(--i)*4deg - 8deg);--rb2:calc(var(--i)*4deg)}
+.c-cat:hover{transform:scale(1.28) rotate(-9deg) !important}
+/* CONFETTI */
+.conf{position:fixed;pointer-events:none;z-index:9999;width:var(--w,8px);height:var(--h,8px);top:-12px;border-radius:var(--br,50%);background:var(--c);animation:cfFall var(--dur,2.5s) ease-in var(--del,0s) forwards}
+@keyframes cfFall{to{transform:translateY(110vh) rotate(var(--rot,360deg));opacity:0}}
+.smile-popup{position:fixed;pointer-events:none;z-index:9000;font-family:'Dancing Script',cursive;font-size:1.2rem;color:var(--rose);white-space:nowrap;transform:translate(-50%,-50%);animation:smilePop 1.2s ease-out forwards;filter:drop-shadow(0 2px 8px rgba(224,96,144,.3))}
+@keyframes smilePop{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}30%{opacity:1;transform:translate(-50%,-80%) scale(1.1)}70%{opacity:.8}100%{opacity:0;transform:translate(-50%,-200%) scale(.7)}}
+</style>
+</head>
+<body>
+<div id="cur">🌸</div>
+<div class="bg-layer"></div>
+<div class="petal" style="left:3%;top:8%;--s:1.1rem;--dur:13s;--del:0s;--dx:20px;--dy:-40px;--r0:-15deg;--r1:12deg">🌸</div>
+<div class="petal" style="right:4%;top:15%;--s:1.4rem;--dur:11s;--del:1.5s;--dx:-18px;--dy:-30px;--r0:10deg;--r1:-8deg">🌸</div>
+<div class="petal" style="left:6%;top:52%;--s:.9rem;--dur:16s;--del:3s;--dx:25px;--dy:-45px;--r0:-5deg;--r1:18deg">🌺</div>
+<div class="petal" style="right:3%;top:55%;--s:1.2rem;--dur:14s;--del:.5s;--dx:-22px;--dy:-22px;--r0:20deg;--r1:-5deg">🌸</div>
+<div class="petal" style="left:88%;top:30%;--s:1rem;--dur:15s;--del:2.5s;--dx:-28px;--dy:-32px;--r0:-20deg;--r1:8deg">✨</div>
+<div class="petal" style="left:10%;top:80%;--s:1.3rem;--dur:12s;--del:4.5s;--dx:22px;--dy:-50px;--r0:5deg;--r1:-15deg">🌸</div>
+<div class="petal" style="right:9%;top:78%;--s:.9rem;--dur:17s;--del:6s;--dx:-14px;--dy:-38px;--r0:-12deg;--r1:22deg">🌺</div>
+<div class="petal" style="left:45%;top:3%;--s:1.1rem;--dur:14s;--del:1s;--dx:10px;--dy:30px;--r0:8deg;--r1:-12deg">🐾</div>
+
+<div class="page">
+  <div class="hero">
+    <span class="hero-cat" id="heroCat" onclick="heroBurst(event)">😸</span>
+    <div class="hero-title">Алиса, ты — огонь</div>
+    <div class="hero-sub">и эта страничка напоминает тебе об этом</div>
+    <div class="hero-smile">🌸 ты улыбнулась <strong id="smileCnt">0</strong> раз сегодня</div>
+  </div>
+
+  <div class="sec" style="--sd:.15s"><div class="sec-line"></div><div class="sec-text">🐾 котики говорят</div><div class="sec-line"></div></div>
+  <div class="cards-grid">
+    <div class="mot-card" style="--cd:.25s"><div class="top-bar"></div><span class="ci">🌤️</span><div class="cq">Грусть — это просто пауза. Не финал. После каждой тучи небо становится ярче именно для тебя.</div><div class="ca">— мудрый рыжий кот</div></div>
+    <div class="mot-card" style="--cd:.38s"><div class="top-bar"></div><span class="ci">💫</span><div class="cq">Ты справилась с каждым трудным днём до этого момента. Счёт — Алиса: много, грусть: ноль.</div><div class="ca">— кот-статистик</div></div>
+    <div class="mot-card" style="--cd:.51s"><div class="top-bar"></div><span class="ci">🌿</span><div class="cq">Даже в самый тихий день ты остаёшься собой — а это уже очень много.</div><div class="ca">— уютный серый котик</div></div>
+    <div class="mot-card" style="--cd:.64s"><div class="top-bar"></div><span class="ci">🔥</span><div class="cq">Внутри тебя есть что-то, что никакая грусть не погасит. Что-то настоящее и твоё.</div><div class="ca">— кот-философ</div></div>
+  </div>
+
+  <div class="big-quote">
+    <div class="bq-spin">🐈</div>
+    <div class="bq-text">«Ты не должна быть сильной <span>каждую секунду.</span><br>Иногда достаточно просто дышать<br>и знать, что всё будет хорошо.»</div>
+    <div class="bq-author">— послание специально для тебя 🐾</div>
+  </div>
+
+  <div class="ticker-wrap"><div class="ticker-track" id="tickerTrack"></div></div>
+
+  <div class="sec" style="--sd:.8s"><div class="sec-line"></div><div class="sec-text">💌 комплимент от котика</div><div class="sec-line"></div></div>
+  <div class="comp-section">
+    <div class="comp-card">
+      <span class="comp-cat-anim" id="compCat">🐱</span>
+      <div class="comp-label">котик хочет кое-что сказать</div>
+      <div class="comp-text-box"><div class="comp-text" id="compText">нажми кнопку — и узнаешь ✨</div></div>
+      <button class="comp-btn" onclick="genComp()">🐾 новый комплимент</button>
+    </div>
+  </div>
+
+  <div class="sec" style="--sd:.9s"><div class="sec-line"></div><div class="sec-text">🌈 как ты сейчас?</div><div class="sec-line"></div></div>
+  <div class="mood-section">
+    <div class="mood-card">
+      <div class="mood-question">Выбери настроение — котик ответит 🌸</div>
+      <div class="mood-emojis">
+        <button class="mood-btn" onclick="setMood('sunny',this)">😊<span class="ml">солнечно</span></button>
+        <button class="mood-btn" onclick="setMood('meh',this)">😐<span class="ml">так себе</span></button>
+        <button class="mood-btn" onclick="setMood('sad',this)">🥺<span class="ml">грустно</span></button>
+        <button class="mood-btn" onclick="setMood('tired',this)">😴<span class="ml">устала</span></button>
+        <button class="mood-btn" onclick="setMood('anxious',this)">😰<span class="ml">тревожно</span></button>
+        <button class="mood-btn" onclick="setMood('cozy',this)">🫶<span class="ml">уютно</span></button>
+      </div>
+      <div class="mood-resp" id="moodResp"></div>
+    </div>
+  </div>
+
+  <div class="sec" style="--sd:1s"><div class="sec-line"></div><div class="sec-text">🌿 добрые дела дня</div><div class="sec-line"></div></div>
+  <div class="deeds-section">
+    <div class="deeds-card">
+      <div class="deeds-intro">маленькие шаги делают день лучше 🐾</div>
+      <div class="deeds-list" id="deedsList"></div>
+      <div class="deeds-prog-label" id="deedsLabel">выполнено: 0 / 6</div>
+      <div class="deeds-prog-bar"><div class="deeds-prog-fill" id="deedsFill"></div></div>
+      <div class="deeds-done-msg" id="deedsDone"><div class="dd-cat">🎉😻🎉</div><div class="dd-text">Ты сделала всё! Ты невероятная!</div></div>
+    </div>
+  </div>
+
+  <div class="sec" style="--sd:1.05s"><div class="sec-line"></div><div class="sec-text">🎮 поймай сердечко</div><div class="sec-line"></div></div>
+  <div class="game-section">
+    <div class="game-card">
+      <div class="game-toprow">
+        <div class="game-score">поймано: <b id="scoreVal">0</b></div>
+        <div class="game-hint" id="gameHint">двигай котиком — лови сердечки 🐱</div>
+      </div>
+      <canvas id="gc"></canvas>
+      <div class="game-btns">
+        <button class="gbtn" onclick="startGame()">▶ начать</button>
+        <button class="gbtn sec" onclick="resetGame()">↺ сначала</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" style="--sd:1.1s"><div class="sec-line"></div><div class="sec-text">✨ письмо для тебя</div><div class="sec-line"></div></div>
+  <div class="letter-section">
+    <div class="reveal-btn" id="revBtn" onclick="openLetter()">
+      <span class="rb-icon">💌</span>
+      <span class="rb-text">нажми, чтобы открыть личное послание</span>
+    </div>
+    <div class="letter-box" id="letterBox">
+      <div class="letter-text">
+        Привет, Алиса.<br><br>
+        Просто хочу напомнить —<br>
+        у тебя есть люди, которым ты важна.<br>
+        <em>По-настоящему важна.</em><br><br>
+        Ты умеешь быть рядом, когда это нужно.<br>
+        Ты замечаешь мелочи. Ты слушаешь.<br>
+        Это <strong>редкое и ценное</strong> — быть таким человеком.<br><br>
+        Сегодня позволь кому-то побыть рядом с тобой.<br>
+        Выпей чай. Напиши другу. Не держи всё внутри.<br>
+        И помни: <em>просить о поддержке — это сила, не слабость.</em><br>
+        Всё будет хорошо. Правда. 🌸
+      </div>
+      <div class="letter-sig">с теплом 🐾</div>
+      <div class="letter-paws">🌸 🌸 🌸</div>
+    </div>
+  </div>
+
+  <div class="sec" style="--sd:1.15s"><div class="sec-line"></div><div class="sec-text">🌸 группа поддержки</div><div class="sec-line"></div></div>
+  <div class="cats-row">
+    <span class="c-cat" style="--i:0" onclick="catClick(this,event)">😻</span>
+    <span class="c-cat" style="--i:1" onclick="catClick(this,event)">🐱</span>
+    <span class="c-cat" style="--i:2" onclick="catClick(this,event)">😸</span>
+    <span class="c-cat" style="--i:3" onclick="catClick(this,event)">🐈</span>
+    <span class="c-cat" style="--i:4" onclick="catClick(this,event)">😺</span>
+    <span class="c-cat" style="--i:5" onclick="catClick(this,event)">🐈‍⬛</span>
+    <span class="c-cat" style="--i:6" onclick="catClick(this,event)">😽</span>
+  </div>
+</div>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';maybeSparkle(e.clientX,e.clientY);});
+
+// SMILE COUNTER
+let smileCount=0;
+function bumpSmile(x,y){
+  smileCount++;
+  document.getElementById('smileCnt').textContent=smileCount;
+  const el=document.createElement('div');el.className='smile-popup';
+  el.style.left=x+'px';el.style.top=y+'px';
+  el.textContent=['😊','🌸','✨','💛','😸'][Math.floor(Math.random()*5)];
+  document.body.appendChild(el);setTimeout(()=>el.remove(),1300);
+}
+
+// TICKER
+const ticks=['🌸 ты сильнее, чем думаешь','🐾 грусть — временно, а ты — навсегда','✨ сегодня ты справишься','💛 ты достаточно хороша','🌙 даже тёмные ночи кончаются','🐱 котик верит в тебя','🌿 всё идёт так, как должно','⭐ твоя улыбка — суперсила'];
+const track=document.getElementById('tickerTrack');
+[...ticks,...ticks].forEach(t=>{const s=document.createElement('span');s.className='tick-item';s.innerHTML=`${t} <span class="tick-dot">◆</span>`;track.appendChild(s);});
+
+// COMPLIMENTS
+const comps=[
+  ['😻','Алиса, ты буквально делаешь мир теплее просто своим существованием 🌸'],
+  ['😸','Знаешь, таких людей как ты очень мало. Береги себя — ты редкость ✨'],
+  ['🐱','У тебя есть какой-то дар — делать окружающих счастливее. Серьёзно 💛'],
+  ['😺','Ты справлялась со всем, что жизнь подбрасывала. Каждый раз. Это сила 🔥'],
+  ['🙀','Ты красива не только снаружи — и это гораздо важнее 🌺'],
+  ['😽','Рядом с тобой становится легче дышать. Это особый дар 🍃'],
+  ['🐈','Твоя доброта — не слабость. Это один из твоих суперспособностей 💪'],
+  ['😻','Ты заслуживаешь всего хорошего, что с тобой случается, и даже больше ⭐'],
+  ['🐈‍⬛','Твой смех заразительный. Кто рядом — не может не улыбнуться 😊'],
+  ['😸','Ты умеешь находить свет даже в самых серых ситуациях 🌤️'],
+];
+let lastComp=-1;
+function genComp(){
+  let idx;do{idx=Math.floor(Math.random()*comps.length);}while(idx===lastComp);
+  lastComp=idx;
+  const[cat,text]=comps[idx];
+  document.getElementById('compCat').textContent=cat;
+  const el=document.getElementById('compText');
+  el.style.animation='none';el.offsetHeight;el.style.animation='fadeUp .4s ease both';
+  el.textContent=text;
+  confetti(50,28);bumpSmile(window.innerWidth/2,300);
+}
+
+// MOOD
+const moods={
+  sunny:{cat:'😻',bg:'rgba(255,236,180,.35)',bd:'rgba(201,147,58,.3)',title:'Это прекрасно!',text:'Держи это солнышко внутри. Такие моменты — твои. Пусть сегодня будет щедрым на радость 🌸'},
+  meh:{cat:'🐱',bg:'rgba(252,214,229,.25)',bd:'rgba(224,96,144,.22)',title:'Бывает.',text:'«Так себе» — это тоже честный ответ. Котик сидит рядом и мурчит. Иногда этого достаточно 🐾'},
+  sad:{cat:'😿',bg:'rgba(186,214,232,.25)',bd:'rgba(100,160,200,.22)',title:'Ты не одна.',text:'Грусть — не слабость. Это значит, что тебе не всё равно. Дай себе побыть в этом — рядом всегда есть тепло 💛'},
+  tired:{cat:'😴',bg:'rgba(200,185,230,.2)',bd:'rgba(155,127,201,.22)',title:'Отдохни, ты заслужила.',text:'Усталость — знак того, что ты много отдаёшь. Сегодня можно меньше делать и больше просто быть 🌙'},
+  anxious:{cat:'🙀',bg:'rgba(252,214,229,.3)',bd:'rgba(224,96,144,.3)',title:'Дыши. Всё идёт.',text:'Глубокий вдох. Медленный выдох. Ты справлялась с этим раньше — справишься и сейчас. Котик верит ✨'},
+  cozy:{cat:'😸',bg:'rgba(168,201,184,.25)',bd:'rgba(120,180,150,.28)',title:'Моё любимое!',text:'Уютность — это целое искусство, и ты в нём мастер. Заворачивайся в плед и наслаждайся 🍵'},
+};
+function setMood(k,btn){
+  document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const d=moods[k];const el=document.getElementById('moodResp');
+  el.style.background=d.bg;el.style.border=`1px solid ${d.bd}`;
+  el.innerHTML=`<span class="mr-cat">${d.cat}</span><div class="mr-title">${d.title}</div><div class="mr-text">${d.text}</div>`;
+  el.classList.add('show');confetti(50,22);bumpSmile(window.innerWidth/2,500);
+}
+
+// GOOD DEEDS
+const deedsData=[
+  {emoji:'☀️',text:'Выйти на свежий воздух хотя бы на 5 минут'},
+  {emoji:'💧',text:'Выпить стакан воды прямо сейчас'},
+  {emoji:'📱',text:'Написать кому-то тёплое сообщение'},
+  {emoji:'🧘',text:'Сделать 3 глубоких вдоха медленно'},
+  {emoji:'🌸',text:'Сказать себе одну добрую вещь'},
+  {emoji:'🍵',text:'Сделать себе что-то вкусное'},
+];
+let deedsDone=0;
+const deedsList=document.getElementById('deedsList');
+deedsData.forEach((d,i)=>{
+  const row=document.createElement('div');row.className='deed-row';row.dataset.i=i;
+  row.innerHTML=`<div class="deed-check" id="dc${i}"></div><span class="deed-emoji">${d.emoji}</span><span class="deed-text">${d.text}</span>`;
+  row.onclick=()=>toggleDeed(i,row);deedsList.appendChild(row);
+});
+function toggleDeed(i,row){
+  const was=row.classList.contains('done');row.classList.toggle('done');
+  const ch=document.getElementById('dc'+i);deedsDone+=was?-1:1;
+  ch.textContent=was?'':'✓';updateDeedsProgress();
+  if(!was){confetti(50,18);bumpSmile(window.innerWidth/2,600);}
+}
+function updateDeedsProgress(){
+  const pct=(deedsDone/deedsData.length)*100;
+  document.getElementById('deedsFill').style.width=pct+'%';
+  document.getElementById('deedsLabel').textContent=`выполнено: ${deedsDone} / ${deedsData.length}`;
+  if(deedsDone===deedsData.length){document.getElementById('deedsDone').classList.add('show');confetti(50,60);}
+  else document.getElementById('deedsDone').classList.remove('show');
+}
+
+// GAME
+const gc=document.getElementById('gc'),gctx=gc.getContext('2d');
+let gRunning=false,gScore=0,gAnimId=null,catGX,catGY,catGTX,catGTY,gHearts=[],gParts=[];
+function resizeGC(){gc.width=Math.min(gc.parentElement.offsetWidth-56,580);gc.height=250;catGX=catGTX=gc.width/2;catGY=catGTY=gc.height-45;}
+function startGame(){
+  if(gRunning)return;resizeGC();gRunning=true;gScore=0;gHearts=[];gParts=[];
+  document.getElementById('scoreVal').textContent='0';document.getElementById('gameHint').textContent='лови! 🏃';
+  scheduleHeart();gLoop();
+}
+function resetGame(){
+  gRunning=false;if(gAnimId)cancelAnimationFrame(gAnimId);gHearts=[];gParts=[];gScore=0;
+  document.getElementById('scoreVal').textContent='0';document.getElementById('gameHint').textContent='двигай котиком — лови сердечки 🐱';
+  resizeGC();drawGIdle();
+}
+function scheduleHeart(){
+  if(!gRunning)return;
+  gHearts.push({x:30+Math.random()*(gc.width-60),y:-20,spd:1.3+Math.random()*1.5+gScore*.035,spin:(Math.random()-.5)*.07,ang:0,e:Math.random()>.2?'💛':(Math.random()>.5?'🌸':'⭐')});
+  setTimeout(scheduleHeart,Math.max(550,1700-gScore*22));
+}
+function addGParts(x,y){for(let i=0;i<7;i++){const a=(Math.PI*2/7)*i;gParts.push({x,y,vx:Math.cos(a)*(2+Math.random()*2),vy:Math.sin(a)*(2+Math.random()*2),life:1,e:['✨','🌸','💛','⭐'][Math.floor(Math.random()*4)]});}}
+function gLoop(){
+  if(!gRunning)return;gctx.clearRect(0,0,gc.width,gc.height);
+  catGX+=(catGTX-catGX)*.13;catGY+=(catGTY-catGY)*.13;
+  gHearts=gHearts.filter(h=>{h.y+=h.spd;h.ang+=h.spin;const dx=h.x-catGX,dy=h.y-catGY;if(Math.sqrt(dx*dx+dy*dy)<30){gScore++;document.getElementById('scoreVal').textContent=gScore;addGParts(h.x,h.y);checkGameMsg();return false;}return h.y<gc.height+30;});
+  gHearts.forEach(h=>{gctx.save();gctx.translate(h.x,h.y);gctx.rotate(h.ang);gctx.font='22px serif';gctx.textAlign='center';gctx.textBaseline='middle';gctx.fillText(h.e,0,0);gctx.restore();});
+  gParts=gParts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.1;p.life-=.045;gctx.globalAlpha=p.life;gctx.font='13px serif';gctx.textAlign='center';gctx.fillText(p.e,p.x,p.y);gctx.globalAlpha=1;return p.life>0;});
+  gctx.font='34px serif';gctx.textAlign='center';gctx.textBaseline='middle';gctx.fillText('🐱',catGX,catGY);
+  gAnimId=requestAnimationFrame(gLoop);
+}
+function checkGameMsg(){const m={5:'отлично! 🌸',10:'ты крутая! ✨',15:'вау!! 💛',20:'просто огонь! 🔥',30:'легенда! 👑'};if(m[gScore]){document.getElementById('gameHint').textContent=m[gScore];confetti(50,28);bumpSmile(window.innerWidth/2,400);}}
+function drawGIdle(){gctx.clearRect(0,0,gc.width,gc.height);gctx.font='40px serif';gctx.textAlign='center';gctx.textBaseline='middle';gctx.fillText('🐱',gc.width/2,gc.height/2-10);gctx.font='italic 15px Cormorant Garamond,serif';gctx.fillStyle='#b07090';gctx.fillText('нажми ▶ начать',gc.width/2,gc.height/2+36);}
+gc.addEventListener('mousemove',e=>{const r=gc.getBoundingClientRect();catGTX=e.clientX-r.left;catGTY=e.clientY-r.top;});
+gc.addEventListener('touchmove',e=>{e.preventDefault();const r=gc.getBoundingClientRect(),t=e.touches[0];catGTX=t.clientX-r.left;catGTY=t.clientY-r.top;},{passive:false});
+window.addEventListener('resize',()=>{if(!gRunning){resizeGC();drawGIdle();}});
+setTimeout(()=>{resizeGC();drawGIdle();},120);
+
+// LETTER
+function openLetter(){document.getElementById('revBtn').style.display='none';document.getElementById('letterBox').classList.add('open');confetti(50,40);bumpSmile(window.innerWidth/2,500);}
+
+// CONFETTI
+const cfCols=['#f4a7c0','#e06090','#d4956a','#fcd6e5','#a8c9b8','#ffd6c0','#ffe8b0','#fff0f6'];
+function confetti(cx,n=30){for(let i=0;i<n;i++)setTimeout(()=>{const el=document.createElement('div');el.className='conf';const s=5+Math.random()*8;el.style.cssText=`left:${cx||Math.random()*100}vw;--c:${cfCols[Math.floor(Math.random()*cfCols.length)]};--w:${s}px;--h:${s}px;--br:${Math.random()>.5?'50%':'3px'};--dur:${1.8+Math.random()*1.6}s;--del:0s;--rot:${Math.random()*720-360}deg;`;document.body.appendChild(el);setTimeout(()=>el.remove(),3500);},i*38);}
+
+// HERO
+const heroCats=['😸','😻','😺','🐈','🙀','😽','🐈‍⬛'];let hIdx=0;
+function heroBurst(e){hIdx=(hIdx+1)%heroCats.length;document.getElementById('heroCat').textContent=heroCats[hIdx];[20,50,80].forEach((x,i)=>setTimeout(()=>confetti(x,20),i*130));bumpSmile(e.clientX,e.clientY);}
+
+// CATS ROW
+const catCyc=['😻','🐱','😸','🐈','😺','🐈‍⬛','😽','🙀'];
+function catClick(el,e){const i=(catCyc.indexOf(el.textContent)+1)%catCyc.length;el.textContent=catCyc[i];el.style.transform='scale(1.45) rotate(-12deg)';setTimeout(()=>el.style.transform='',300);confetti(el.getBoundingClientRect().left/window.innerWidth*100,14);bumpSmile(e.clientX,e.clientY);}
+
+// SPARKLE
+const sparkE=['✨','🌸','⭐','💛','🐾','🌺'];let lastSp=0;
+function maybeSparkle(x,y){const now=Date.now();if(now-lastSp<110)return;lastSp=now;if(Math.random()>.32)return;const el=document.createElement('div');el.className='spark';el.style.left=x+'px';el.style.top=y+'px';el.textContent=sparkE[Math.floor(Math.random()*sparkE.length)];document.body.appendChild(el);setTimeout(()=>el.remove(),900);}
+</script>
+</body>
+</html>
